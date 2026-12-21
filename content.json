@@ -225,17 +225,13 @@
       "added": "2026-12-21"
     },
     {
-      "id": "ronaldo",
-      "title": "ronaldo",
+      "id": "crist",
+      "title": "crist",
       "type": "movie",
-      "categories": [
-        "Animation"
-      ],
-      "year": 2017,
-      "duration": "5s",
+      "categories": [],
       "source": {
         "type": "embed",
-        "url": "https://drive.google.com/file/d/1NiOebZbyM8n9YnJcvVsgyJ5YHSDXfM6E/view?usp=sharing"
+        "url": "https://drive.google.com/file/d/1NiOebZbyM8n9YnJcvVsgyJ5YHSDXfM6E/preview"
       },
       "featured": true,
       "popular": false,

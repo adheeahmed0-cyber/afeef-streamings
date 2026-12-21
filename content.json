@@ -236,6 +236,24 @@
       "featured": true,
       "popular": false,
       "added": "2026-12-21"
+    },
+    {
+      "id": "messi-free-kick",
+      "title": "Messi free kick",
+      "type": "movie",
+      "categories": [
+        "Short Film"
+      ],
+      "year": 2022,
+      "duration": "4s",
+      "thumbnail": "https://www.inquirer.com/soccer/lionel-messi-inter-miami-mls-saudi-arabia-superstar-argentina-barcelona-20230607.html",
+      "source": {
+        "type": "youtube",
+        "url": "fgALI10XB9E"
+      },
+      "featured": true,
+      "popular": false,
+      "added": "2026-12-21"
     }
   ]
 }

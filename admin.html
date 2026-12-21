@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AFEEF STREAMINGS — Library Manager</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <style>
+    :root{--p:#b44cff;--p2:#8a2be2;--glow:rgba(180,76,255,.5);--line:rgba(180,76,255,.22);--muted:#9a8fb0}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#000;color:#f4effb;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5;padding-bottom:60px}
+    header{display:flex;align-items:center;gap:12px;padding:16px clamp(14px,4vw,40px);border-bottom:1px solid var(--line)}
+    header img{width:40px;height:40px;filter:drop-shadow(0 0 7px var(--glow))}
+    header h1{font-size:1.05rem;letter-spacing:.12em}
+    header h1 b{color:var(--p)}
+    header a{margin-left:auto;color:var(--p);font-size:.9rem;text-decoration:none}
+    .wrap{max-width:860px;margin:0 auto;padding:22px clamp(14px,4vw,24px);display:grid;gap:18px}
+    section{background:#0b0614;border:1px solid var(--line);border-radius:16px;padding:20px}
+    h2{font-size:1.1rem;margin-bottom:6px}
+    p.hint,.hint{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+    label{display:block;font-size:.85rem;color:#d8cdea;margin:12px 0 4px}
+    input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#050309;color:#fff;font:inherit;font-size:.95rem}
+    input:focus,select:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 3px rgba(180,76,255,.2)}
+    textarea{min-height:90px;resize:vertical}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media(max-width:560px){.two,.three{grid-template-columns:1fr}}
+    .check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:.9rem}
+    .check input{margin-top:4px;accent-color:var(--p);width:18px;height:18px;flex:none}
+    button,.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 22px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(135deg,#c660ff,var(--p2));box-shadow:0 0 18px rgba(180,76,255,.4);transition:transform .2s}
+    button:hover{transform:translateY(-2px)}
+    button.ghost{background:transparent;border:1px solid var(--line);box-shadow:none}
+    button.danger{background:#3a0f1f;box-shadow:none;border:1px solid #7a2140;padding:6px 14px;font-size:.8rem}
+    .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .status{margin-top:10px;font-size:.9rem}
+    .ok{color:#7ee6a1}.err{color:#ff8aa1}
+    ul{list-style:none;display:grid;gap:8px;margin-top:10px}
+    li{display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px}
+    li img{width:84px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#1b0b2e}
+    li strong{display:block;font-size:.95rem}
+    li small{color:var(--muted)}
+    code{background:#150b24;padding:2px 6px;border-radius:6px}
+    .warn{border-left:3px solid var(--p);padding:8px 12px;background:rgba(180,76,255,.08);border-radius:0 10px 10px 0;font-size:.88rem;margin-top:12px}
+  </style>
+</head>
+<body>
+<header>
+  <img src="logo.svg" alt="">
+  <h1>AFEEF <b>STREAMINGS</b> · Library Manager</h1>
+  <a href="index.html">← Back to site</a>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>1 · Load your current library</h2>
+    <p class="hint">This tool never uploads anything. It edits a copy of <code>content.json</code> in your browser, then gives you the new file to upload. Loading your current file first means nothing is lost.</p>
+    <input type="file" id="file" accept=".json,application/json">
+    <div class="actions"><button class="ghost" type="button" id="startNew">Start with an empty library</button></div>
+    <div class="status" id="loadStatus"></div>
+  </section>
+
+  <section id="formCard" hidden>
+    <h2>2 · Add a title</h2>
+    <p class="hint">Only add videos you own, that are in the public domain, or whose licence allows sharing (for example Creative Commons). Never paste links to pirated copies.</p>
+    <form id="f" autocomplete="off">
+      <label for="parent">Add as an episode of an existing series (optional)</label>
+      <select id="parent"><option value="">— No, this is a new title —</option></select>
+
+      <div class="two">
+        <div><label for="title">Title *</label><input type="text" id="title" required placeholder="My Short Film"></div>
+        <div><label for="type">Type</label>
+          <select id="type"><option value="movie">Movie</option><option value="series">Series (this video becomes episode 1)</option></select></div>
+      </div>
+
+      <label for="cats">Categories (comma separated)</label>
+      <input type="text" id="cats" list="catList" placeholder="Animation, Comedy">
+      <datalist id="catList"></datalist>
+
+      <div class="three">
+        <div><label for="year">Year</label><input type="number" id="year" min="1880" max="2100" placeholder="2026"></div>
+        <div><label for="duration">Length</label><input type="text" id="duration" placeholder="12 min"></div>
+        <div><label for="rating">Rating</label><input type="text" id="rating" placeholder="All ages"></div>
+      </div>
+
+      <label for="desc">Description</label>
+      <textarea id="desc" placeholder="A short summary people will read on the watch page."></textarea>
+
+      <label for="credit">Credit / licence (shown on the watch page)</label>
+      <input type="text" id="credit" placeholder="© Your Name — or: Creative Commons BY 4.0, Original Author">
+
+      <label for="thumb">Thumbnail image link (https://…)</label>
+      <input type="url" id="thumb" placeholder="Leave empty for YouTube videos — it is filled in automatically">
+
+      <div class="two">
+        <div><label for="srcType">Video source</label>
+          <select id="srcType">
+            <option value="youtube">YouTube video (link or ID)</option>
+            <option value="mp4">Direct video file link (.mp4 / .webm)</option>
+            <option value="embed">Embed page (e.g. archive.org/embed/…)</option>
+          </select></div>
+        <div><label for="srcUrl">Link or ID *</label><input type="text" id="srcUrl" required placeholder="https://www.youtube.com/watch?v=…"></div>
+      </div>
+
+      <div class="two">
+        <label class="check"><input type="checkbox" id="featured"> Show in the Featured banner</label>
+        <label class="check"><input type="checkbox" id="popular"> Show in Popular Videos</label>
+      </div>
+
+      <label class="check"><input type="checkbox" id="rights" required>
+        <span>I own this video, or it is public domain / licensed so I may share it here. *</span></label>
+
+      <div class="actions"><button type="submit">Add to library</button></div>
+      <div class="status" id="addStatus"></div>
+    </form>
+  </section>
+
+  <section id="listCard" hidden>
+    <h2>3 · Your library (<span id="count">0</span>)</h2>
+    <ul id="list"></ul>
+    <div class="actions">
+      <button type="button" id="download">Download content.json</button>
+      <button type="button" class="ghost" id="copy">Copy JSON</button>
+    </div>
+    <p class="warn">Last step: upload the downloaded <code>content.json</code> to your website (replace the old one). On GitHub: open the file → pencil icon → paste → “Commit changes”. Your site updates in about a minute.</p>
+    <div class="status" id="outStatus"></div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s);
+  let lib = null;
+
+  const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'title';
+  const today = () => new Date().toISOString().slice(0, 10);
+  const say = (el, msg, ok) => { el.textContent = msg; el.className = 'status ' + (ok ? 'ok' : 'err'); };
+  const ytId = (s) => {
+    s = s.trim();
+    if (/^[\w-]{11}$/.test(s)) return s;
+    try {
+      const u = new URL(s);
+      if (u.hostname === 'youtu.be') return u.pathname.slice(1, 12);
+      const v = u.searchParams.get('v');
+      if (v) return v.slice(0, 11);
+      const m = u.pathname.match(/\/(embed|shorts|live)\/([\w-]{11})/);
+      if (m) return m[2];
+    } catch (_) {}
+    return null;
+  };
+
+  function setLib(obj, note) {
+    if (!obj || typeof obj !== 'object' || !Array.isArray(obj.items)) throw new Error('This file does not look like a content.json (no "items" list).');
+    obj.categories = Array.isArray(obj.categories) ? obj.categories : [];
+    lib = obj;
+    $('#formCard').hidden = false;
+    $('#listCard').hidden = false;
+    refresh();
+    say($('#loadStatus'), note + ' (' + lib.items.length + ' title' + (lib.items.length === 1 ? '' : 's') + ').', true);
+  }
+
+  function refresh() {
+    $('#count').textContent = lib.items.length;
+    $('#catList').innerHTML = lib.categories.map((c) => '<option value="' + c.replace(/"/g, '&quot;') + '">').join('');
+    const parent = $('#parent');
+    const keep = parent.value;
+    parent.innerHTML = '<option value="">— No, this is a new title —</option>' +
+      lib.items.filter((i) => Array.isArray(i.episodes)).map((i) => '<option value="' + i.id + '">' + i.title.replace(/</g, '&lt;') + '</option>').join('');
+    parent.value = keep;
+    const ul = $('#list');
+    ul.innerHTML = '';
+    lib.items.forEach((it, idx) => {
+      const li = document.createElement('li');
+      const img = document.createElement('img');
+      img.alt = '';
+      img.src = it.thumbnail || (it.episodes && it.episodes[0] && it.episodes[0].thumbnail) || '';
+      img.onerror = () => { img.removeAttribute('src'); };
+      const box = document.createElement('div');
+      const t = document.createElement('strong');
+      t.textContent = it.title;
+      const s = document.createElement('small');
+      s.textContent = (it.type || 'movie') + (it.episodes ? ' · ' + it.episodes.length + ' episode' + (it.episodes.length === 1 ? '' : 's') : '') + ' · ' + (it.categories || []).join(', ');
+      box.append(t, s);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'danger';
+      del.textContent = 'Remove';
+      del.onclick = () => {
+        if (confirm('Remove “' + it.title + '” from this copy of your library?\n(Your live site only changes when you upload the new content.json.)')) {
+          lib.items.splice(idx, 1);
+          refresh();
+        }
+      };
+      li.append(img, box, del);
+      ul.append(li);
+    });
+  }
+
+  function readSource() {
+    const t = $('#srcType').value;
+    const raw = $('#srcUrl').value.trim();
+    if (t === 'youtube') {
+      const id = ytId(raw);
+      if (!id) throw new Error('That does not look like a YouTube link or an 11-character video ID.');
+      return { type: 'youtube', url: id };
+    }
+    if (!/^https:\/\//i.test(raw)) throw new Error('The link must start with https://');
+    return { type: t, url: raw };
+  }
+
+  $('#file').addEventListener('change', async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      setLib(JSON.parse(await f.text()), 'Loaded ' + f.name);
+    } catch (err) {
+      say($('#loadStatus'), err.message, false);
+    }
+  });
+
+  $('#startNew').addEventListener('click', () => {
+    if (lib && !confirm('Discard the library that is currently loaded here and start empty?')) return;
+    setLib({ categories: [], items: [] }, 'Started a new empty library');
+  });
+
+  // when opened from the live site, try to load content.json automatically
+  if (/^https?:$/.test(location.protocol)) {
+    fetch('content.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((j) => setLib(j, 'Loaded content.json from this site'))
+      .catch(() => say($('#loadStatus'), 'Choose your content.json file above to begin.', false));
+  }
+
+  $('#f').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const out = $('#addStatus');
+    if (!lib) return say(out, 'Load your content.json first (step 1).', false);
+    try {
+      const source = readSource();
+      const title = $('#title').value.trim();
+      let thumb = $('#thumb').value.trim();
+      if (thumb && !/^https:\/\//i.test(thumb) && !/^[\w./-]+\.(jpe?g|png|webp|gif|avif)$/i.test(thumb)) throw new Error('The thumbnail must be an https:// link (or a file name uploaded next to index.html).');
+      if (!thumb && source.type === 'youtube') thumb = 'https://img.youtube.com/vi/' + source.url + '/hqdefault.jpg';
+      const duration = $('#duration').value.trim();
+      const desc = $('#desc').value.trim();
+      const parentId = $('#parent').value;
+
+      if (parentId) {
+        const parent = lib.items.find((i) => i.id === parentId);
+        parent.episodes.push({ title, description: desc, duration, thumbnail: thumb, source });
+        say(out, 'Added “' + title + '” as episode ' + parent.episodes.length + ' of “' + parent.title + '”.', true);
+      } else {
+        const cats = $('#cats').value.split(',').map((c) => c.trim()).filter(Boolean);
+        cats.forEach((c) => { if (!lib.categories.some((x) => x.toLowerCase() === c.toLowerCase())) lib.categories.push(c); });
+        const base = slug(title);
+        const ids = new Set(lib.items.map((i) => i.id));
+        let id = base, n = 2;
+        while (ids.has(id)) id = base + '-' + n++;
+        const item = {
+          id, title,
+          type: $('#type').value,
+          categories: cats,
+          year: $('#year').value ? Number($('#year').value) : undefined,
+          duration, rating: $('#rating').value.trim(),
+          description: desc,
+          credit: $('#credit').value.trim(),
+          thumbnail: thumb
+        };
+        if (item.type === 'series') item.episodes = [{ title: 'Episode 1', description: desc, duration, thumbnail: thumb, source }];
+        else item.source = source;
+        item.featured = $('#featured').checked;
+        item.popular = $('#popular').checked;
+        item.added = today();
+        Object.keys(item).forEach((k) => (item[k] === undefined || item[k] === '') && delete item[k]);
+        lib.items.push(item);
+        say(out, 'Added “' + title + '”. Scroll down to download the updated file.', true);
+      }
+      $('#f').reset();
+      refresh();
+    } catch (err) {
+      say(out, err.message, false);
+    }
+  });
+
+  const json = () => JSON.stringify(lib, null, 2) + '\n';
+  $('#download').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([json()], { type: 'application/json' }));
+    a.download = 'content.json';
+    document.body.append(a);
+    a.click();
+    a.remove();
+    say($('#outStatus'), 'Downloaded. Now upload it to replace the old content.json.', true);
+  });
+  $('#copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(json()); say($('#outStatus'), 'Copied. Paste it into content.json on your host.', true); }
+    catch (_) { say($('#outStatus'), 'Copy was blocked by the browser — use Download instead.', false); }
+  });
+})();
+</script>
+</body>
+</html>

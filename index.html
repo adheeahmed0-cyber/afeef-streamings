@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AFEEF STREAMINGS</title>
+  <meta name="description" content="AFEEF STREAMINGS — free, legal movies, series and animation in one cinematic place.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#/" aria-label="AFEEF STREAMINGS — home">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <radialGradient id="lg-bg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#1d0b30"/><stop offset="1" stop-color="#000"/></radialGradient>
+        </defs>
+        <circle cx="32" cy="32" r="29" fill="url(#lg-bg)" stroke="#b44cff" stroke-width="2.5"/>
+        <path d="M20 47 L32 16 L44 47" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M29.5 34 L29.5 44 L37.5 39 Z" fill="#b44cff"/>
+      </svg>
+      <span class="brand-text">AFEEF <b>STREAMINGS</b></span>
+    </a>
+
+    <div class="panel" id="panel">
+      <form class="search" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search titles, genres…" autocomplete="off" aria-label="Search">
+      </form>
+      <nav class="menu" aria-label="Main">
+        <a href="#/" data-route="">Home</a>
+        <a href="#/type/movie" data-route="type/movie">Movies</a>
+        <a href="#/type/series" data-route="type/series">Series</a>
+        <a href="#/anime" data-route="anime">Anime</a>
+        <div class="dd">
+          <button class="dd-btn" type="button" aria-haspopup="true">Categories ▾</button>
+          <div class="dd-panel" id="catMenu"></div>
+        </div>
+      </nav>
+    </div>
+
+    <button class="icon-btn search-btn" id="searchBtn" type="button" aria-label="Search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
+    <button class="icon-btn burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="app">
+  <div class="loader" role="status"><span class="spinner"></span><p>Loading AFEEF STREAMINGS…</p></div>
+  <noscript><p class="pad">AFEEF STREAMINGS needs JavaScript to run. Please enable it in your browser.</p></noscript>
+</main>
+
+<footer class="footer">
+  <p><strong>AFEEF <b>STREAMINGS</b></strong> &copy; <span id="year"></span></p>
+  <p class="muted">Only content that is legal to share is listed here: open-licensed, public-domain, or published by its owner. Credits appear on each title.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,228 @@
+{
+  "_note": "This is your whole library. Add items to the list below, or use admin.html to do it for you. Never delete this file when upgrading the site. Delete the sample entries once you add your own.",
+  "categories": [
+    "Animation",
+    "Anime",
+    "Sci-Fi",
+    "Fantasy",
+    "Comedy",
+    "Short Film"
+  ],
+  "items": [
+    {
+      "id": "elephants-dream",
+      "type": "movie",
+      "title": "Elephants Dream",
+      "year": 2006,
+      "duration": "11 min",
+      "rating": "All ages",
+      "categories": [
+        "Animation",
+        "Sci-Fi"
+      ],
+      "description": "Two odd companions wander through a vast, strange machine where reality keeps bending. The first open movie from the Blender community.",
+      "credit": "© Blender Foundation | orange.blender.org — Creative Commons Attribution",
+      "thumbnail": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg",
+      "source": {
+        "type": "mp4",
+        "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+      },
+      "featured": false,
+      "popular": false,
+      "added": "2026-12-15"
+    },
+    {
+      "id": "big-buck-bunny",
+      "type": "movie",
+      "title": "Big Buck Bunny",
+      "year": 2008,
+      "duration": "10 min",
+      "rating": "All ages",
+      "categories": [
+        "Animation",
+        "Comedy",
+        "Short Film"
+      ],
+      "description": "A huge, good-natured rabbit wakes up to a perfect morning, until three bullying rodents decide to spoil it. Payback is cartoonish and inventive.",
+      "credit": "© Blender Foundation | peach.blender.org — Creative Commons Attribution 3.0",
+      "thumbnail": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg",
+      "source": {
+        "type": "mp4",
+        "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+      },
+      "featured": true,
+      "popular": true,
+      "added": "2026-12-20"
+    },
+    {
+      "id": "sintel",
+      "type": "movie",
+      "title": "Sintel",
+      "year": 2010,
+      "duration": "15 min",
+      "rating": "13+",
+      "categories": [
+        "Animation",
+        "Fantasy"
+      ],
+      "description": "A young woman travels through harsh lands in search of the baby dragon she once cared for, and learns what the quest will cost her.",
+      "credit": "© Blender Foundation | durian.blender.org — Creative Commons Attribution 3.0",
+      "thumbnail": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg",
+      "source": {
+        "type": "mp4",
+        "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+      },
+      "featured": true,
+      "popular": true,
+      "added": "2026-12-19"
+    },
+    {
+      "id": "tears-of-steel",
+      "type": "movie",
+      "title": "Tears of Steel",
+      "year": 2012,
+      "duration": "12 min",
+      "rating": "13+",
+      "categories": [
+        "Sci-Fi"
+      ],
+      "description": "In near-future Amsterdam, a crew of fighters and scientists makes a last stand against giant killer robots, and against one painful piece of their past.",
+      "credit": "(CC) Blender Foundation | mango.blender.org — Creative Commons Attribution 3.0",
+      "thumbnail": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg",
+      "source": {
+        "type": "mp4",
+        "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
+      },
+      "featured": true,
+      "popular": true,
+      "added": "2026-12-18"
+    },
+    {
+      "id": "cosmos-laundromat",
+      "type": "movie",
+      "title": "Cosmos Laundromat: First Cycle",
+      "year": 2015,
+      "duration": "12 min",
+      "rating": "13+",
+      "categories": [
+        "Animation",
+        "Comedy",
+        "Fantasy"
+      ],
+      "description": "A despairing sheep on a lonely island meets a very strange salesman, who offers him a series of new lives.",
+      "credit": "© Blender Foundation | gooseberry.blender.org — Creative Commons Attribution. Played through the official YouTube upload.",
+      "thumbnail": "https://img.youtube.com/vi/Y-rmzh0PI3c/hqdefault.jpg",
+      "source": {
+        "type": "youtube",
+        "url": "Y-rmzh0PI3c"
+      },
+      "featured": false,
+      "popular": false,
+      "added": "2026-11-02"
+    },
+    {
+      "id": "spring",
+      "type": "movie",
+      "title": "Spring",
+      "year": 2019,
+      "duration": "8 min",
+      "rating": "All ages",
+      "categories": [
+        "Animation",
+        "Fantasy",
+        "Short Film"
+      ],
+      "description": "A young shepherd and her dog confront powerful spirits to keep the cycle of the seasons turning.",
+      "credit": "© Blender Foundation | cloud.blender.org/spring — Creative Commons Attribution. Played through the official YouTube upload.",
+      "thumbnail": "https://img.youtube.com/vi/WhWc3b3KhnY/hqdefault.jpg",
+      "source": {
+        "type": "youtube",
+        "url": "WhWc3b3KhnY"
+      },
+      "featured": false,
+      "popular": true,
+      "added": "2026-12-10"
+    },
+    {
+      "id": "blender-open-movies",
+      "type": "series",
+      "title": "Blender Open Movies — Season 1",
+      "categories": [
+        "Animation",
+        "Sci-Fi",
+        "Fantasy",
+        "Comedy"
+      ],
+      "year": 2006,
+      "rating": "All ages",
+      "description": "A sample series that shows how episodes work: six open movies from the Blender community, in order of release. Delete this entry when you add your own shows.",
+      "credit": "All episodes © Blender Foundation, released under Creative Commons Attribution licences.",
+      "thumbnail": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg",
+      "episodes": [
+        {
+          "title": "Elephants Dream",
+          "duration": "11 min",
+          "description": "Two odd companions wander through a vast, strange machine where reality keeps bending. The first open movie from the Blender community.",
+          "thumbnail": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/ElephantsDream.jpg",
+          "source": {
+            "type": "mp4",
+            "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+          }
+        },
+        {
+          "title": "Big Buck Bunny",
+          "duration": "10 min",
+          "description": "A huge, good-natured rabbit wakes up to a perfect morning, until three bullying rodents decide to spoil it. Payback is cartoonish and inventive.",
+          "thumbnail": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg",
+          "source": {
+            "type": "mp4",
+            "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+          }
+        },
+        {
+          "title": "Sintel",
+          "duration": "15 min",
+          "description": "A young woman travels through harsh lands in search of the baby dragon she once cared for, and learns what the quest will cost her.",
+          "thumbnail": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/Sintel.jpg",
+          "source": {
+            "type": "mp4",
+            "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"
+          }
+        },
+        {
+          "title": "Tears of Steel",
+          "duration": "12 min",
+          "description": "In near-future Amsterdam, a crew of fighters and scientists makes a last stand against giant killer robots, and against one painful piece of their past.",
+          "thumbnail": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/TearsOfSteel.jpg",
+          "source": {
+            "type": "mp4",
+            "url": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"
+          }
+        },
+        {
+          "title": "Cosmos Laundromat: First Cycle",
+          "duration": "12 min",
+          "description": "A despairing sheep on a lonely island meets a very strange salesman, who offers him a series of new lives.",
+          "thumbnail": "https://img.youtube.com/vi/Y-rmzh0PI3c/hqdefault.jpg",
+          "source": {
+            "type": "youtube",
+            "url": "Y-rmzh0PI3c"
+          }
+        },
+        {
+          "title": "Spring",
+          "duration": "8 min",
+          "description": "A young shepherd and her dog confront powerful spirits to keep the cycle of the seasons turning.",
+          "thumbnail": "https://img.youtube.com/vi/WhWc3b3KhnY/hqdefault.jpg",
+          "source": {
+            "type": "youtube",
+            "url": "WhWc3b3KhnY"
+          }
+        }
+      ],
+      "featured": false,
+      "popular": true,
+      "added": "2026-12-21"
+    }
+  ]
+}
